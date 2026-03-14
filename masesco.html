@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malinyi Secondary School</title>
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f5f9fc;
+      color: #1e2f4e;
+      line-height: 1.6;
+    }
+
+    /* modern gradient header */
+    .navbar {
+      background: linear-gradient(135deg, #0b2b40 0%, #1a4b6d 100%);
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(0,20,30,0.15);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .school-icon {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #ffd966;
+      border: 2px solid #ffd96655;
+    }
+
+    .school-name h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .school-name p {
+      font-size: 0.9rem;
+      color: #c4e2ff;
+      margin-top: -4px;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #f0f9ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #ffd966;
+      color: #ffd966;
+      transform: translateY(-1px);
+    }
+
+    /* hero / banner */
+    .hero {
+      background: linear-gradient(95deg, #d4eafe 0%, #ffffff 80%);
+      padding: 3rem 5%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 5px solid #1a4b6d20;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+    }
+
+    .hero-text .badge {
+      background: #1a4b6d;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 8px rgba(0,60,90,0.2);
+    }
+
+    .hero-text h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b2b40;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text h2 span {
+      color: #1f6e9f;
+      border-bottom: 4px solid #ffb347;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      max-width: 550px;
+      margin-bottom: 2rem;
+      color: #25475f;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #1f6e9f;
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px #1f6e9f60;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      background: #0b4b73;
+      box-shadow: 0 10px 22px #1f6e9f80;
+      transform: scale(1.02);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1f6e9f;
+      color: #1f6e9f;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: #1f6e9f10;
+      border-color: #0b2b40;
+      color: #0b2b40;
+    }
+
+    .hero-image {
+      flex: 1 1 250px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-image .graphic {
+      background: linear-gradient(145deg, #9ac7e7, #c0e0ff);
+      width: 280px;
+      height: 280px;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 20px 20px 30px rgba(0,40,60,0.15);
+      border: 6px solid white;
+    }
+
+    .graphic i {
+      font-size: 5rem;
+      color: #0b2b40;
+      margin-bottom: 10px;
+    }
+
+    .graphic p {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: #ffffffaa;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      color: #033b5e;
+    }
+
+    /* features / cards */
+    .features {
+      padding: 4rem 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      background: #ffffff;
+    }
+
+    .card {
+      background: white;
+      border-radius: 30px;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 15px 35px rgba(26, 75, 109, 0.08);
+      transition: 0.3s ease;
+      border: 1px solid rgba(90, 160, 210, 0.2);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 45px rgba(16, 60, 90, 0.15);
+      border-color: #1a4b6d40;
+    }
+
+    .card-icon {
+      background: #ecf5fa;
+      width: 75px;
+      height: 75px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.4rem;
+      color: #1a4b6d;
+      transition: 0.3s;
+    }
+
+    .card:hover .card-icon {
+      background: #1a4b6d;
+      color: white;
+    }
+
+    .card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #0e3a54;
+    }
+
+    .card p {
+      color: #2f5572;
+      margin-bottom: 1.5rem;
+    }
+
+    .card a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1f6e9f;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* about section */
+    .about-section {
+      padding: 4rem 5%;
+      background: #e4f0f9;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text {
+      flex: 2 1 350px;
+    }
+
+    .about-text h2 {
+      font-size: 2.5rem;
+      color: #083044;
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text h2:after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 80px;
+      height: 5px;
+      background: #ffb347;
+      border-radius: 10px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 30px;
+      margin: 30px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      background: white;
+      border-radius: 30px;
+      padding: 1rem 2rem;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.02);
+      flex: 1 0 100px;
+    }
+
+    .stat-item .number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1f6e9f;
+      line-height: 1.2;
+    }
+
+    .about-image {
+      flex: 1 1 250px;
+      background: #b6d6f0;
+      border-radius: 50px 50px 50px 10px;
+      padding: 2rem;
+      text-align: center;
+      color: #083044;
+      font-weight: 600;
+      box-shadow: 18px 18px 0 #1a4b6d30;
+    }
+
+    .about-image i {
+      font-size: 8rem;
+      color: #0b2b40;
+      opacity: 0.9;
+    }
+
+    /* news & events */
+    .news {
+      padding: 4rem 5%;
+      background: white;
+    }
+
+    .news h2 {
+      font-size: 2.5rem;
+      color: #083044;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .news-item {
+      background: #f4fafd;
+      border-radius: 30px;
+      padding: 1.8rem;
+      border-left: 10px solid #ffb347;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+      transition: 0.2s;
+    }
+
+    .news-item:hover {
+      background: #e5f2fb;
+    }
+
+    .news-date {
+      color: #1f6e9f;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .news-item h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .news-item i {
+      color: #1a4b6d;
+      margin-right: 8px;
+    }
+
+    /* footer */
+    .footer {
+      background: #0b2b40;
+      color: #e2ecf5;
+      padding: 3rem 5% 1.5rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      color: #ffd966;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #bdd8ec;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.6rem;
+      transition: 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 18px;
+      margin-top: 1.5rem;
+    }
+
+    .social-icons a {
+      background: #1a4b6d;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .social-icons a:hover {
+      background: #ffb347;
+      color: #0b2b40;
+      transform: scale(1.1);
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: 1px solid #1f5575;
+      font-size: 0.95rem;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+      .hero-text h2 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- modern navigation with correct file links -->
+  <nav class="navbar">
+    <div class="logo-area">
+      <div class="school-icon"><i class="fas fa-tree"></i></div>
+      <div class="school-name">
+        <h1>Malinyi Secondary</h1>
+        <p>excellence - integrity - community</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academic.html">Academics</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- hero / welcome banner -->
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge"><i class="fas fa-graduation-cap" style="margin-right: 6px;"></i> 2025 intake open</span>
+      <h2>Shape your future at <span>Malinyi</span></h2>
+      <p>A vibrant learning community where students thrive academically, socially, and personally.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary"><i class="fas fa-pencil-alt"></i> Enroll now</a>
+        <a href="#" class="btn-outline"><i class="fas fa-calendar-alt"></i> Visit us</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="graphic">
+        <i class="fas fa-school"></i>
+        <p> since 2000</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- feature cards (academics, sports, etc) -->
+  <section class="features">
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-flask"></i></div>
+      <h3>STEM focus</h3>
+      <p>Modern labs, robotics club, and expert teachers to inspire future innovators.</p>
+      <a href="academic.html">Learn more <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-futbol"></i></div>
+      <h3>Sports & arts</h3>
+      <p>Football, netball, drama, music - every student finds their passion.</p>
+      <a href="#">Explore <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="card">
+      <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
+      <h3>Community</h3>
+      <p>Strong parent-teacher collaboration and inclusive environment.</p>
+      <a href="about.html">Join family <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- about + stats -->
+  <section class="about-section">
+    <div class="about-text">
+      <h2>Welcome to Malinyi</h2>
+      <p style="font-size: 1.2rem;">Nestled in the heart of Morogoro region, Malinyi Secondary School combines tradition with modern teaching. We empower students to become curious, confident, and compassionate leaders.</p>
+      <div class="stats">
+        <div class="stat-item">
+          <div class="number">650+</div>
+          <div>students</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">38</div>
+          <div>teachers</div>
+        </div>
+        <div class="stat-item">
+          <div class="number">97%</div>
+          <div>pass rate</div>
+        </div>
+      </div>
+      <a href="about.html" style="display: inline-block; margin-top: 1rem; color: #1f6e9f; font-weight: 600;">Read more about us <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="about-image">
+      <i class="fas fa-users-between-lines"></i>
+      <p style="margin-top: 1rem;">inclusive, diverse, <br> supportive</p>
+    </div>
+  </section>
+
+  <!-- latest news / announcements -->
+  <section class="news">
+    <h2><i class="fas fa-newspaper" style="color: #1f6e9f;"></i> latest from Malinyi</h2>
+    <div class="news-grid">
+      <div class="news-item">
+        <div class="news-date"><i class="far fa-calendar"></i> 12 March 2025</div>
+        <h3>Form I selection</h3>
+        <p>Join us for orientation day on March 25th. Bus transportation available.</p>
+        <a href="news.html" style="color: #1f6e9f; text-decoration: none; font-weight: 600;">Read more</a>
+      </div>
+      <div class="news-item">
+        <div class="news-date"><i class="far fa-calendar"></i> 5 March 2025</div>
+        <h3>Science fair winners!</h3>
+        <p>Our students took 1st prize at the regional innovation challenge.</p>
+        <a href="news.html" style="color: #1f6e9f; text-decoration: none; font-weight: 600;">Read more</a>
+      </div>
+      <div class="news-item">
+        <div class="news-date"><i class="far fa-calendar"></i> 28 Feb 2025</div>
+        <h3>New computer lab</h3>
+        <p>40 workstations donated by the Malinyi alumni fund - now open.</p>
+        <a href="news.html" style="color: #1f6e9f; text-decoration: none; font-weight: 600;">Read more</a>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 2rem;">
+      <a href="news.html" class="btn-outline">View all news</a>
+    </div>
+  </section>
+
+  <!-- Google Map Section -->
+  <div style="width: 100%; padding: 0 5%; margin: 20px 0 30px 0;">
+    <div style="width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3960.052400639421!2d36.161395!3d-8.9178!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwNTUnMDQuMSJTIDM2wrAwOSc1MC4zIkU!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" 
+        width="100%" 
+        height="350" 
+        style="border:0;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- footer with contacts -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4><i class="fas fa-location-dot"></i> Malinyi sec</h4>
+        <p>P.O. Box 128, Malinyi District</p>
+        <p>Morogoro Region, Tanzania</p>
+        <p><i class="fas fa-phone-alt"></i> +255 756 123 456</p>
+        <p><i class="fas fa-envelope"></i> info@malinyiss.sc.tz</p>
+        <p><i class="fas fa-calendar-check"></i> Established 2000</p>
+      </div>
+      <div class="footer-col">
+        <h4>quick links</h4>
+        <a href="about.html">About Us</a>
+        <a href="academic.html">Academics</a>
+        <a href="#">Admissions</a>
+        <a href="#">School fees</a>
+        <a href="news.html">News & Events</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>follow us</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin-top: 20px;">#MalinyiPride</p>
+      </div>
+    </div>
+    <div class="copyright">
+      (c) 2025 Malinyi Secondary School - O-Level education in Malinyi District, Morogoro Region.
+    </div>
+  </footer>
+</body>
+</html>

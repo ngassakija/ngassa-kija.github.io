@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malinyi Secondary | News & Admin</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f5fa;
+      color: #1e2f4e;
+    }
+
+    /* navbar matching main site */
+    .navbar {
+      background: linear-gradient(135deg, #0b2b40 0%, #1a4b6d 100%);
+      padding: 1rem 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(0,20,30,0.15);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .school-icon {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #ffd966;
+      border: 2px solid #ffd96655;
+    }
+
+    .school-name h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .school-name p {
+      font-size: 0.9rem;
+      color: #c4e2ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #f0f9ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1.1rem;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      border-bottom-color: #ffd966;
+      color: #ffd966;
+    }
+
+    /* page header */
+    .page-header {
+      background: white;
+      padding: 1.5rem 5%;
+      border-bottom: 4px solid #ffb347;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .page-header h2 {
+      font-size: 2rem;
+      color: #083044;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* public news view */
+    .public-news {
+      padding: 2rem 5%;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 2rem;
+    }
+
+    .public-news-item {
+      background: white;
+      border-radius: 30px;
+      padding: 1.8rem;
+      box-shadow: 0 15px 35px rgba(26, 75, 109, 0.06);
+      border-left: 10px solid #ffb347;
+      transition: 0.2s;
+    }
+
+    .public-news-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 45px rgba(16, 60, 90, 0.1);
+    }
+
+    .public-date {
+      color: #1f6e9f;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .public-news-item h3 {
+      font-size: 1.8rem;
+      color: #0b2b40;
+      margin-bottom: 0.8rem;
+    }
+
+    .public-news-item p {
+      color: #25475f;
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .news-category {
+      display: inline-block;
+      background: #e3f0fa;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a4b6d;
+    }
+
+    /* admin login button/lock */
+    .admin-lock {
+      background: #1f6e9f20;
+      padding: 0.5rem 1.8rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: 2px solid #1f6e9f;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .admin-lock:hover {
+      background: #1f6e9f;
+      color: white;
+    }
+
+    /* admin overlay (hidden by default) */
+    .admin-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 35, 50, 0.8);
+      backdrop-filter: blur(5px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .admin-panel {
+      background: white;
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 40px;
+      padding: 2rem;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      position: relative;
+    }
+
+    .close-panel {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #4f6f8f;
+    }
+
+    .login-form {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .login-form h3 {
+      font-size: 2rem;
+      color: #083044;
+      margin-bottom: 1.5rem;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border: 2px solid #d4e2f0;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn-login {
+      background: #1f6e9f;
+      color: white;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .error-msg {
+      color: #b52b2b;
+      margin-top: 1rem;
+    }
+
+    /* admin management section (hidden until login) */
+    .admin-management {
+      display: none;
+    }
+
+    .post-card {
+      background: #f5faff;
+      border-radius: 30px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1.2rem;
+      border: 2px solid #d4e2f0;
+      border-radius: 30px;
+    }
+
+    .btn-publish {
+      background: #1f6e9f;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .news-item-row {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      border-bottom: 1px solid #e0eefc;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .news-actions button {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      margin: 0 5px;
+      cursor: pointer;
+      color: #1f5575;
+    }
+
+    .news-actions .delete:hover { color: #b52b2b; }
+    .news-actions .edit:hover { color: #1f6e9f; }
+
+    .footer {
+      background: #0b2b40;
+      color: #e2ecf5;
+      padding: 2rem 5% 1.5rem;
+      margin-top: 40px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1f5575;
+    }
+
+    /* status badge */
+    .status-badge {
+      background: #e2f0e8;
+      color: #1f7a4d;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+    .status-badge.draft {
+      background: #fff2d9;
+      color: #a16500;
+    }
+  </style>
+</head>
+<body>
+  <!-- navigation -->
+  <nav class="navbar">
+    <div class="logo-area">
+      <div class="school-icon"><i class="fas fa-tree"></i></div>
+      <div class="school-name">
+        <h1>Malinyi Secondary</h1>
+        <p>excellence - integrity - community</p>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academic.html">Academics</a>
+      <a href="news.html" class="active">News</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <!-- page header with admin lock -->
+  <section class="page-header">
+    <h2><i class="fas fa-newspaper" style="color: #1f6e9f;"></i> School News</h2>
+    <div class="admin-lock" onclick="openAdminPanel()">
+      <i class="fas fa-lock"></i> Admin
+    </div>
+  </section>
+
+  <!-- PUBLIC NEWS VIEW (visible to everyone) -->
+  <section class="public-news">
+    <div class="news-grid" id="publicNewsGrid">
+      <!-- filled by javascript -->
+    </div>
+  </section>
+
+  <!-- ADMIN OVERLAY (hidden by password) -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-panel">
+      <span class="close-panel" onclick="closeAdminPanel()">&times;</span>
+      
+      <!-- LOGIN FORM (shown first) -->
+      <div id="loginForm" class="login-form">
+        <h3><i class="fas fa-lock"></i> Admin Login</h3>
+        <input type="password" id="passwordInput" class="password-input" placeholder="Enter admin password">
+        <button class="btn-login" onclick="checkPassword()">Unlock</button>
+        <div id="loginError" class="error-msg"></div>
+        <p style="margin-top: 1.5rem; color: #4f6f8f;"><i class="fas fa-info-circle"></i></strong></p>
+      </div>
+
+      <!-- ADMIN MANAGEMENT (hidden until correct password) -->
+      <div id="adminManagement" class="admin-management">
+        <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-user-shield"></i> News Manager</h3>
+        
+        <!-- post form -->
+        <div class="post-card">
+          <h4>Create / Edit News</h4>
+          <form id="newsForm">
+            <div class="form-group">
+              <label>Title</label>
+              <input type="text" id="titleInput" required>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="dateInput" required>
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <select id="categoryInput">
+                <option value="general">General</option>
+                <option value="academic">Academic</option>
+                <option value="sports">Sports</option>
+                <option value="community">Community</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <select id="statusInput">
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Content</label>
+              <textarea id="contentInput" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn-publish"><i class="fas fa-cloud-upload-alt"></i> Publish</button>
+            <span id="formFeedback" style="margin-left: 1rem;"></span>
+          </form>
+        </div>
+
+        <!-- news list (admin) -->
+        <h4>Manage News</h4>
+        <div id="adminNewsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 30px; margin-bottom: 20px;">
+      <div>
+        <h4 style="color:#ffd966;">Malinyi Secondary</h4>
+        <p>P.O. Box 128, Malinyi District, Morogoro</p>
+        <p>Est. 2000</p>
+      </div>
+    </div>
+    <div class="copyright">
+      (c) 2025 Malinyi Secondary School - News
+    </div>
+  </footer>
+
+  <script>
+    // ---------- NEWS DATA (simulated database) ----------
+    let newsItems = [
+      { id: 1, title: "Form I selection", date: "2025-03-12", category: "general", status: "published", content: "Join us for orientation day on March 25th. Bus transportation available from Malinyi town." },
+      { id: 2, title: "Science fair winners!", date: "2025-03-05", category: "academic", status: "published", content: "Our students took 1st prize at the regional innovation challenge." },
+      { id: 3, title: "New computer lab", date: "2025-02-28", category: "general", status: "published", content: "40 workstations donated by the Malinyi alumni fund - now open for students." },
+      { id: 4, title: "Parent-teacher meeting", date: "2025-02-20", category: "community", status: "draft", content: "Annual meeting scheduled for March 10th. All parents are encouraged to attend." }
+    ];
+    let nextId = 5;
+    let editingId = null;
+
+    // format date
+    function formatDate(dateStr) {
+      const d = new Date(dateStr);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    // ---------- RENDER PUBLIC NEWS (only published) ----------
+    function renderPublicNews() {
+      const container = document.getElementById('publicNewsGrid');
+      if (!container) return;
+      const published = newsItems.filter(item => item.status === 'published');
+      container.innerHTML = '';
+      if (published.length === 0) {
+        container.innerHTML = '<p style="text-align: center; color: #4f6f8f;">No news published yet.</p>';
+        return;
+      }
+      published.sort((a,b) => new Date(b.date) - new Date(a.date));
+      published.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'public-news-item';
+        el.innerHTML = `
+          <div class="public-date"><i class="far fa-calendar"></i> ${formatDate(item.date)}</div>
+          <h3>${item.title}</h3>
+          <p>${item.content}</p>
+          <span class="news-category"><i class="fas fa-tag"></i> ${item.category}</span>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    // ---------- RENDER ADMIN NEWS LIST (inside protected panel) ----------
+    function renderAdminNews() {
+      const container = document.getElementById('adminNewsList');
+      if (!container) return;
+      container.innerHTML = '';
+      newsItems.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'news-item-row';
+        row.innerHTML = `
+          <div style="min-width:100px;"><strong>${formatDate(item.date)}</strong></div>
+          <div style="flex:2;">${item.title}</div>
+          <span class="status-badge ${item.status === 'draft' ? 'draft' : ''}">${item.status}</span>
+          <div class="news-actions">
+            <button class="edit" onclick="editNews(${item.id})"><i class="fas fa-edit"></i></button>
+            <button class="delete" onclick="deleteNews(${item.id})"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    // admin functions (only available after login)
+    window.editNews = function(id) {
+      const item = newsItems.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('titleInput').value = item.title;
+      document.getElementById('dateInput').value = item.date;
+      document.getElementById('categoryInput').value = item.category;
+      document.getElementById('statusInput').value = item.status;
+      document.getElementById('contentInput').value = item.content;
+      editingId = id;
+      document.getElementById('formFeedback').innerText = 'Editing...';
+    };
+
+    window.deleteNews = function(id) {
+      if (confirm('Delete this news?')) {
+        newsItems = newsItems.filter(i => i.id !== id);
+        renderAdminNews();
+        renderPublicNews();
+        if (editingId === id) {
+          document.getElementById('newsForm').reset();
+          editingId = null;
+        }
+      }
+    };
+
+    // ---------- PASSWORD PROTECTION ----------
+    const ADMIN_PASSWORD = "malinyi2000"; // change this to your desired password
+
+    window.openAdminPanel = function() {
+      document.getElementById('adminOverlay').style.display = 'flex';
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('adminManagement').style.display = 'none';
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('loginError').innerText = '';
+    };
+
+    window.closeAdminPanel = function() {
+      document.getElementById('adminOverlay').style.display = 'none';
+    };
+
+    window.checkPassword = function() {
+      const pwd = document.getElementById('passwordInput').value;
+      if (pwd === ADMIN_PASSWORD) {
+        // correct password: show admin panel
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('adminManagement').style.display = 'block';
+        renderAdminNews();  // load admin list
+        document.getElementById('loginError').innerText = '';
+      } else {
+        document.getElementById('loginError').innerText = 'Incorrect password';
+      }
+    };
+
+    // ---------- FORM SUBMIT (protected) ----------
+    document.getElementById('newsForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('titleInput').value.trim();
+      const date = document.getElementById('dateInput').value;
+      const category = document.getElementById('categoryInput').value;
+      const status = document.getElementById('statusInput').value;
+      const content = document.getElementById('contentInput').value.trim();
+
+      if (!title || !date || !content) {
+        document.getElementById('formFeedback').innerText = 'Fill all fields';
+        return;
+      }
+
+      if (editingId !== null) {
+        // update
+        const index = newsItems.findIndex(i => i.id === editingId);
+        if (index !== -1) {
+          newsItems[index] = { ...newsItems[index], title, date, category, status, content };
+        }
+        editingId = null;
+        document.getElementById('formFeedback').innerText = 'Updated!';
+      } else {
+        // create
+        newsItems.push({ id: nextId++, title, date, category, status, content });
+        document.getElementById('formFeedback').innerText = 'Published!';
+      }
+
+      document.getElementById('newsForm').reset();
+      document.getElementById('dateInput').value = new Date().toISOString().slice(0,10);
+      renderAdminNews();
+      renderPublicNews();
+    });
+
+    // initial render
+    renderPublicNews();
+
+    // set today's date as default in form
+    document.getElementById('dateInput').value = new Date().toISOString().slice(0,10);
+
+    // close overlay if clicked outside
+    document.getElementById('adminOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeAdminPanel();
+    });
+  </script>
+</body>
+</html>
